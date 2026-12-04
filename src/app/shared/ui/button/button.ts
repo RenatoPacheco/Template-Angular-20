@@ -18,7 +18,7 @@ export type ButtonThemeType = InputVariant|'link'|'transparent';
 
 @Component({
   standalone: true,
-  selector: 'button [app-button]',
+  selector: 'button[app-button]',
   templateUrl: './button.html',
   styleUrl: './button.scss',
   host: {

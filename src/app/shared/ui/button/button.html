@@ -1,7 +1,4 @@
-<span #ref><ng-content></ng-content></span>
-@if (!ref.hasChildNodes()){
+<ng-content>
   <i [class]="iconComputed()">&nbsp;</i>
-  <span 
-    [class]="textComputed()"
-    [innerHTML]="textComputed()"></span>
-}
+  <span>{{ textComputed() }}</span>
+</ng-content>

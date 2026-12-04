@@ -24,7 +24,9 @@ O componente calcula automaticamente:
 - texto (`textComputed`): `text` manual ou texto padrão por ação
 - título (`hostTitle`): `title` manual ou título automático
 
-Se você projetar conteúdo dentro do botão (ng-content), o fallback automático de ícone/texto não é renderizado.
+Se você projetar qualquer conteúdo dentro do botão (inclusive texto puro), o fallback automático de ícone/texto não é renderizado. O fallback é o conteúdo padrão do `<ng-content>`.
+
+O texto é renderizado como texto simples: HTML em `text` não é interpretado.
 
 Exemplo com conteúdo projetado:
 
@@ -44,6 +46,7 @@ Exemplo com conteúdo projetado:
 
 Valores de variante (`InputVariant`):
 - `''`, `error`, `primary`, `secondary`, `success`, `warning`, `info`, `danger`, `light`, `dark`
+- `link` (`btn btn-link`) e `transparent` (`btn btn-transparent`: fundo e borda transparentes, com estados hover, foco e desabilitado)
 
 Valores de ação (`ButtonAction`):
 - `edit`, `delete`, `view`, `save`, `cancel`, `submit`, `reset`
@@ -117,7 +120,7 @@ Resultado esperado:
 - classe: `btn btn-outline-success`
 - ícone: `fa fa-save`
 - texto: `Salvar`
-- title: `clique para salvar`
+- title: `clique aqui para salvar`
 
 ### 2) Sobrescrevendo texto e título
 

@@ -77,6 +77,12 @@ Valores de ação (`ButtonAction`):
 - Entrada flexível no HTML: `true`, `false`, `'true'`, `'false'`, `''`
 - Default: `false`
 
+### `solid`
+- Tipo: `boolean` (com transform `transformBoolean`)
+- Default: `false` (estilo outline)
+- Efeito: troca `btn-outline-*` por `btn-*` no tema ou na ação (`theme="secondary" solid` -> `btn btn-secondary`; `action="delete" solid` -> `btn btn-danger`)
+- Exceção: `link` e `transparent` não têm versão sólida e não mudam
+
 ### `loading`
 - Tipo: `boolean` (com transform `transformBoolean`)
 - Default: `false`

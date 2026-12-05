@@ -189,6 +189,7 @@ export class Button {
     transform: (value) => value || null
   });
   public readonly size = input<ButtonSizeType>('md');
+  public readonly solid = input(false, { transform: transformBoolean });
   public readonly dropdownItem = input(false, {
     alias: 'dropdown-item',
     transform: transformBoolean
@@ -202,6 +203,10 @@ export class Button {
 
     if (!theme && action) {
       themeFinal = ACTIONS[action] || themeFinal;
+    }
+
+    if (this.solid()) {
+      themeFinal = themeFinal.replace('btn-outline-', 'btn-');
     }
 
     return [

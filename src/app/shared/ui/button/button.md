@@ -80,12 +80,18 @@ Valores de ação (`ButtonAction`):
 ### `loading`
 - Tipo: `boolean` (com transform `transformBoolean`)
 - Default: `false`
-- Efeito: troca ícone por `fa fa-spinner fa-spin`
+- Efeito: troca o ícone por `fa fa-spinner fa-spin`, aplica `aria-busy="true"` e ignora cliques e Enter/Espaço (o botão não recebe `disabled` e continua focável)
 
 ### `class`
-- Tipo atual no componente: `boolean` com transform `transformBoolean`
-- Comportamento esperado para classe extra: `string`
-- Observação: a implementação atual concatena `class` como se fosse string no `hostClass`.
+- Tipo: `string`
+- Default: `''`
+- Função: classes extras, mescladas às classes do tema e do tamanho sem classes vazias. Classes estáticas definidas no elemento também são preservadas.
+
+### `aria-label`
+- Atributo comum do HTML, mantido como definido pelo consumidor. O `title` automático não o substitui. Recomendado em botões só com ícone.
+
+### Leitura programática
+- Os inputs são `input()` (signals): leia com `button.loading()`, `button.theme()` etc.
 
 ## Mapeamentos internos
 

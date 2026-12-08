@@ -40,7 +40,7 @@ Quando `control-secret` estiver habilitado, o campo SHALL iniciar com o valor ma
 - **THEN** o input é renderizado como `password` e o botão oferecido é "mostrar"
 
 ### Requirement: Alternância entre mascarado e revelado
-O campo com `control-secret` SHALL alternar entre o modo mascarado e o revelado pelo botão de ação, e ao revelar SHALL usar o `type` declarado.
+O campo com `control-secret` SHALL alternar entre o modo mascarado e o revelado pelo botão de ação, e ao revelar SHALL usar o `type` declarado, exceto `password` e `search`, que SHALL ser renderizados como `text`.
 
 #### Scenario: Revelar valor
 - **WHEN** o usuário aciona "mostrar" em um campo `type="email"` mascarado
@@ -53,6 +53,10 @@ O campo com `control-secret` SHALL alternar entre o modo mascarado e o revelado 
 #### Scenario: Tipo search revelado
 - **WHEN** o campo é `type="search"` com `control-secret` revelado
 - **THEN** o input é renderizado como `text`
+
+#### Scenario: Tipo password revelado
+- **WHEN** o campo é `type="password"` com `control-secret` e o usuário aciona "mostrar"
+- **THEN** o input é renderizado como `text` e o botão oferecido passa a ser "ocultar"
 
 ### Requirement: Campo sem control-secret não oferece alternância
 Quando `control-secret` não estiver habilitado, o campo SHALL renderizar o `type` declarado e SHALL NOT exibir botões de mostrar ou ocultar.

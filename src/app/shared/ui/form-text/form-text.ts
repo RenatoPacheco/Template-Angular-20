@@ -116,7 +116,10 @@ export class FormText extends FormElementBase<string>  {
       return 'password';
     }
     const _type = this._type();
-    return _type === 'search' ? 'text' : _type;
+    if (_type === 'search') {
+      return 'text';
+    }
+    return _type === 'password' && this.secretMode() === 'revealed' ? 'text' : _type;
   });
 
   protected showActions = computed(() => this.isEditable());

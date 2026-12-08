@@ -324,7 +324,36 @@ class HostPasswordPlain {
   control = new FormControl<string | null>('abc');
 }
 
+@Component({
+  imports: [ ReactiveFormsModule, FormText ],
+  template: `<app-form-text label="Senha" type="password" control-secret [formControl]="control" />`
+})
+class HostSecretPassword {
+  control = new FormControl<string | null>('abc');
+}
+
 describe('FormText control-secret', () => {
+
+  it('inicia mascarado em type password', () => {
+    const { input, root } = createHost(HostSecretPassword);
+
+    expect(input.type).toBe('password');
+    expect(root.querySelector('button.action-show')).not.toBeNull();
+  });
+
+  it('revelar em password vira text e ocultar volta a password', () => {
+    const { fixture, input, root } = createHost(HostSecretPassword);
+
+    (root.querySelector('button.action-show') as HTMLElement).click();
+    fixture.detectChanges();
+    expect(input.type).toBe('text');
+    expect(input.parentElement!.classList).toContain('action-hide');
+
+    (root.querySelector('button.action-hide') as HTMLElement).click();
+    fixture.detectChanges();
+    expect(input.type).toBe('password');
+    expect(input.parentElement!.classList).toContain('action-show');
+  });
 
   it('inicia mascarado em type text', () => {
     const { input, root } = createHost(HostSecretText);

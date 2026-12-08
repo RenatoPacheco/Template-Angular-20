@@ -48,9 +48,7 @@ export class FormSelect<T> extends FormElementBase<T> {
   protected readonly _cleanable = signal(false);
   @Input({ transform: transformBoolean })
   public set cleanable(value: boolean) {
-    if (value !== this._cleanable()) {
-      this._cleanable.set(value);
-    }
+    this._cleanable.set(value);
   }
   public get cleanable(): boolean {
     return this._cleanable();
@@ -59,9 +57,7 @@ export class FormSelect<T> extends FormElementBase<T> {
   protected readonly _searchable = signal(true);
   @Input({ transform: transformBoolean })
   public set searchable(value: boolean) {
-    if (value !== this._searchable()) {
-      this._searchable.set(value);
-    }
+    this._searchable.set(value);
   }
   public get searchable(): boolean {
     return this._searchable();
@@ -70,9 +66,7 @@ export class FormSelect<T> extends FormElementBase<T> {
   protected readonly _closeOnSelect = signal(true);
   @Input({ transform: transformBoolean, alias: 'close-on-select' })
   public set closeOnSelect(value: boolean) {
-    if (value !== this._closeOnSelect()) {
-      this._closeOnSelect.set(value);
-    }
+    this._closeOnSelect.set(value);
   }
   public get closeOnSelect(): boolean {
     return this._closeOnSelect();
@@ -80,9 +74,7 @@ export class FormSelect<T> extends FormElementBase<T> {
 
   protected readonly _placeholder = signal('');
   @Input() public set placeholder(value: string) {
-    if (value !== this._placeholder()) {
-      this._placeholder.set(value);
-    }
+    this._placeholder.set(value);
   }
   public get placeholder(): string {
     return this._placeholder();
@@ -90,9 +82,7 @@ export class FormSelect<T> extends FormElementBase<T> {
 
   protected readonly _placeholderIfEmpty = signal('');
   @Input() public set placeholderIfEmpty(value: string) {
-    if (value !== this._placeholderIfEmpty()) {
-      this._placeholderIfEmpty.set(value);
-    }
+    this._placeholderIfEmpty.set(value);
   }
   public get placeholderIfEmpty(): string {
     return this._placeholderIfEmpty();

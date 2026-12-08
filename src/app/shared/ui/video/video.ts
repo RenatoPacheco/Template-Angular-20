@@ -89,9 +89,7 @@ export class Video implements AfterViewInit, OnDestroy {
 
   private _src = signal<string | null>(null);
   @Input() public set src(value: string | null) {
-    if (value !== this.src) {
-      this._src.set(value);
-    }
+    this._src.set(value);
   }
   public get src(): string | null {
     return this._src();
@@ -99,9 +97,7 @@ export class Video implements AfterViewInit, OnDestroy {
 
   private _sources = signal<VideoSource[] | null>(null);
   @Input() public set sources(value: VideoSource[] | null) {
-    if (value !== this.sources) {
-      this._sources.set(value);
-    }
+    this._sources.set(value);
   }
   public get sources(): VideoSource[] | null {
     return this._sources();
@@ -109,9 +105,7 @@ export class Video implements AfterViewInit, OnDestroy {
 
   private _quality = signal('auto');
   @Input() public set quality(value: string) {
-    if (value !== this.quality) {
-      this._quality.set(value);
-    }
+    this._quality.set(value);
   }
   public get quality(): string {
     return this._quality();
@@ -120,9 +114,7 @@ export class Video implements AfterViewInit, OnDestroy {
   private _autoplay = signal(false);
   @Input({ transform: transformBoolean })
   public set autoplay(value: boolean) {
-    if (value !== this.autoplay) {
-      this._autoplay.set(value);
-    }
+    this._autoplay.set(value);
   }
   public get autoplay(): boolean {
     return this._autoplay();
@@ -131,9 +123,7 @@ export class Video implements AfterViewInit, OnDestroy {
   private _controls = signal(true);
   @Input({ transform: transformBoolean })
   public set controls(value: boolean) {
-    if (value !== this.controls) {
-      this._controls.set(value);
-    }
+    this._controls.set(value);
   }
   public get controls(): boolean {
     return this._controls();
@@ -142,9 +132,7 @@ export class Video implements AfterViewInit, OnDestroy {
   private _loop = signal(false);
   @Input({ transform: transformBoolean })
   public set loop(value: boolean) {
-    if (value !== this.loop) {
-      this._loop.set(value);
-    }
+    this._loop.set(value);
   }
   public get loop(): boolean {
     return this._loop();
@@ -153,9 +141,7 @@ export class Video implements AfterViewInit, OnDestroy {
   private _muted = signal(false);
   @Input({ transform: transformBoolean })
   public set muted(value: boolean) {
-    if (value !== this.muted) {
-      this._muted.set(value);
-    }
+    this._muted.set(value);
   }
   public get muted(): boolean {
     return this._muted();
@@ -163,9 +149,7 @@ export class Video implements AfterViewInit, OnDestroy {
 
   private _preload = signal<VideoPreload>('metadata');
   @Input() public set preload(value: VideoPreload) {
-    if (value !== this.preload) {
-      this._preload.set(value);
-    }
+    this._preload.set(value);
   }
   public get preload(): VideoPreload {
     return this._preload();
@@ -173,9 +157,7 @@ export class Video implements AfterViewInit, OnDestroy {
 
   private _poster = signal<string | null>(null);
   @Input() public set poster(value: string | null) {
-    if (value !== this.poster) {
-      this._poster.set(value);
-    }
+    this._poster.set(value);
   }
   public get poster(): string | null {
     return this._poster();
@@ -184,9 +166,7 @@ export class Video implements AfterViewInit, OnDestroy {
   private _playbackRate = signal(1);
   @Input({ transform: transformNumber })
   public set playbackRate(value: number) {
-    if (value !== this.playbackRate) {
-      this._playbackRate.set(value);
-    }
+    this._playbackRate.set(value);
   }
   public get playbackRate(): number {
     return this._playbackRate();
@@ -194,9 +174,7 @@ export class Video implements AfterViewInit, OnDestroy {
 
   private _playbackRates = signal<number[]>([0.5, 0.75, 1, 1.25, 1.5, 2]);
   @Input() public set playbackRates(value: number[]) {
-    if (value !== this.playbackRates) {
-      this._playbackRates.set(value);
-    }
+    this._playbackRates.set(value);
   }
   public get playbackRates(): number[] {
     return this._playbackRates();
@@ -205,9 +183,7 @@ export class Video implements AfterViewInit, OnDestroy {
   private _fluid = signal(true);
   @Input({ transform: transformBoolean })
   public set fluid(value: boolean) {
-    if (value !== this.fluid) {
-      this._fluid.set(value);
-    }
+    this._fluid.set(value);
   }
   public get fluid(): boolean {
     return this._fluid();
@@ -216,9 +192,7 @@ export class Video implements AfterViewInit, OnDestroy {
   private _width = signal<number | null>(null);
   @Input({ transform: transformOptionalNumber })
   public set width(value: number | null) {
-    if (value !== this.width) {
-      this._width.set(value);
-    }
+    this._width.set(value);
   }
   public get width(): number | null {
     return this._width();
@@ -227,9 +201,7 @@ export class Video implements AfterViewInit, OnDestroy {
   private _height = signal<number | null>(null);
   @Input({ transform: transformOptionalNumber })
   public set height(value: number | null) {
-    if (value !== this.height) {
-      this._height.set(value);
-    }
+    this._height.set(value);
   }
   public get height(): number | null {
     return this._height();
@@ -237,9 +209,7 @@ export class Video implements AfterViewInit, OnDestroy {
 
   private _subtitleVisibility = signal<VideoSubtitleVisibility>('normal');
   @Input() public set subtitleVisibility(value: VideoSubtitleVisibility) {
-    if (value !== this.subtitleVisibility) {
-      this._subtitleVisibility.set(value);
-    }
+    this._subtitleVisibility.set(value);
   }
   public get subtitleVisibility(): VideoSubtitleVisibility {
     return this._subtitleVisibility();

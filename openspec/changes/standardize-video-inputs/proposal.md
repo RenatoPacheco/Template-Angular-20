@@ -7,7 +7,7 @@ O `Video` esta em transicao: `src` e `sources` ja usam o padrao de `signal` priv
 ## What Changes
 
 - Converter os outros inputs (`quality`, `autoplay`, `controls`, `loop`, `muted`, `preload`, `poster`, `playbackRate`, `playbackRates`, `fluid`, `width` e `height`) para signals privados expostos por `@Input` setter/getter, seguindo `src` e `sources`.
-- Em todos os 14 setters, incluindo `src` e `sources`, comparar o valor novo com o atual antes de chamar `.set()`; usar igualdade estrita (arrays/objetos por identidade, sem deep comparison).
+- Em todos os 14 setters, incluindo `src` e `sources`, atribuir direto com `.set()`; o signal já ignora valores iguais (`Object.is`), então não há guarda `if (value !== atual)` (ver `remove-redundant-setter-guards`).
 - Preservar nomes publicos, defaults, tipos e transforms existentes, inclusive conversao booleana/numérica e dimensoes opcionais.
 - Adaptar leituras internas dos inputs para a API de propriedades (sem chamada de signal `()`), mantendo o efeito zoneless reativo.
 - Manter outputs, player, showcase e comportamento externo inalterados.

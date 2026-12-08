@@ -24,9 +24,7 @@ export class FormRadio extends FormCheckBase  {
   protected readonly _group = signal('');
   @Input({ required: true }) 
   public set group(value: string) {
-    if (value !== this.group) {
-      this._group.set(value);
-    }
+    this._group.set(value);
   }
   public get group(): string {
     return this._group();

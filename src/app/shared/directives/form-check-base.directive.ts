@@ -14,9 +14,7 @@ export abstract class FormCheckBase<T = string> extends FormElementBase<T> {
   protected readonly _optionValue = signal<T|null>(null);
   @Input({ alias: 'value' })
   public set optionValue(value: T|null) {
-    if (value !== this.optionValue) {
-      this._optionValue.set(value);
-    }
+    this._optionValue.set(value);
   }
   public get optionValue(): T|null {
     return this._optionValue();
@@ -30,9 +28,7 @@ export abstract class FormCheckBase<T = string> extends FormElementBase<T> {
   protected readonly _switch = signal(false);
   @Input({ transform: transformBoolean })
   public set switch(value: boolean) {
-    if (value !== this.switch) {
-      this._switch.set(value);
-    }
+    this._switch.set(value);
   }
   public get switch(): boolean {
     return this._switch();
@@ -41,9 +37,7 @@ export abstract class FormCheckBase<T = string> extends FormElementBase<T> {
   protected readonly _inline = signal(false);
   @Input({ transform: transformBoolean })
   public set inline(value: boolean) {
-    if (value !== this.inline) {
-      this._inline.set(value);
-    }
+    this._inline.set(value);
   }
   public get inline(): boolean {
     return this._inline();

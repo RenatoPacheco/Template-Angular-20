@@ -98,9 +98,7 @@ export abstract class FormElementBase<T>
 
   protected readonly _id = signal(Guid.create().toString());
   @Input() public set id(value: string) {
-    if (value !== this.id) {
-      this._id.set(value);
-    }
+    this._id.set(value);
   }
   public get id(): string {
     return this._id();
@@ -108,9 +106,7 @@ export abstract class FormElementBase<T>
 
   protected readonly _class = signal('');
   @Input() public set class(value: string) {
-    if (value !== this.class) {
-      this._class.set(value);
-    }
+    this._class.set(value);
   }
   public get class(): string {
     return this._class();
@@ -119,9 +115,7 @@ export abstract class FormElementBase<T>
   protected readonly _readonly = signal(false);
   @Input({ transform: transformBoolean })
   public set readonly(value: boolean) {
-    if (value !== this.readonly) {
-      this._readonly.set(value);
-    }
+    this._readonly.set(value);
   }
   public get readonly(): boolean {
     return this._readonly();
@@ -129,9 +123,7 @@ export abstract class FormElementBase<T>
 
   protected readonly _label = signal('');
   @Input() public set label(value: string) {
-    if (value !== this.label) {
-      this._label.set(value);
-    }
+    this._label.set(value);
   }
   public get label(): string {
     return this._label();
@@ -140,9 +132,7 @@ export abstract class FormElementBase<T>
   protected _loading = signal(false);
   @Input({ transform: transformBoolean })
   public set loading(value: boolean) {
-    if (value !== this._loading()) {  
     this._loading.set(value);
-    }
   }
   public get loading(): boolean {
     return this._loading();
@@ -150,9 +140,7 @@ export abstract class FormElementBase<T>
 
   protected readonly _size = signal<'sm'|'md'|'lg'>('md');
   @Input() public set size(value: 'sm'|'md'|'lg') {
-    if (value !== this.size) {
-      this._size.set(value);
-    }
+    this._size.set(value);
   }
   public get size(): 'sm'|'md'|'lg' {
     return this._size();
@@ -161,9 +149,7 @@ export abstract class FormElementBase<T>
   protected readonly _enabledError = signal(true);
   @Input({ transform: transformBoolean, alias: 'enabled-error' })
   public set enabledError(value: boolean) {
-    if (value !== this.enabledError) {
-      this._enabledError.set(value);
-    }
+    this._enabledError.set(value);
   }
   public get enabledError(): boolean {
     return this._enabledError();
@@ -172,9 +158,7 @@ export abstract class FormElementBase<T>
   protected readonly _enabledHelper = signal(false);
   @Input({ transform: transformBoolean, alias: 'enabled-helper' })
   public set enabledHelper(value: boolean) {
-    if (value !== this.enabledHelper) {
-      this._enabledHelper.set(value);
-    }
+    this._enabledHelper.set(value);
   }
   public get enabledHelper(): boolean {
     return this._enabledHelper();

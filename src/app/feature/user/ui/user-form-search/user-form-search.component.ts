@@ -39,9 +39,7 @@ export class UserFormSearchComponent implements OnInit {
 
   protected _class = signal<string | null>(null);
   @Input() public set class(value: string | null) {
-    if (value !== this.class) {
-      this._class.set(value);
-    }
+    this._class.set(value);
   }
   public get class(): string | null {
     return this._class();
@@ -49,9 +47,7 @@ export class UserFormSearchComponent implements OnInit {
 
   protected _id = signal<string | null>(crypto.randomUUID());
   @Input() public set id(value: string | null) {
-    if (value !== this.id) {
-      this._id.set(value);
-    }
+    this._id.set(value);
   }
   public get id(): string | null {
     return this._id();

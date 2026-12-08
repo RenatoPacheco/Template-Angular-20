@@ -66,9 +66,7 @@ export class FormDatepicker extends FormElementBase<string | DateRange> implemen
 
   protected readonly _placeholder = signal('dd/mm/yyyy');
   @Input() public set placeholder(value: string) {
-    if (value !== this._placeholder()) {
-      this._placeholder.set(value);
-    }
+    this._placeholder.set(value);
   }
   public get placeholder(): string {
     return this._placeholder();
@@ -78,9 +76,7 @@ export class FormDatepicker extends FormElementBase<string | DateRange> implemen
   @Input({ alias: 'min-date' })
   public set minDate(value: string | null) {
     const next = value || null;
-    if (next !== this._minDate()) {
-      this._minDate.set(next);
-    }
+    this._minDate.set(next);
   }
   public get minDate(): string | null {
     return this._minDate();
@@ -90,9 +86,7 @@ export class FormDatepicker extends FormElementBase<string | DateRange> implemen
   @Input({ alias: 'max-date' })
   public set maxDate(value: string | null) {
     const next = value || null;
-    if (next !== this._maxDate()) {
-      this._maxDate.set(next);
-    }
+    this._maxDate.set(next);
   }
   public get maxDate(): string | null {
     return this._maxDate();

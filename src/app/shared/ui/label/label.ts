@@ -33,9 +33,7 @@ export class Label {
   protected _text = signal('&nbsp;');
   @Input()
   public set text(value: string) {
-    if (value !== this.text) {
-      this._text.set(value);
-    }
+    this._text.set(value);
   }
   public get text(): string {
     return this._text();
@@ -44,9 +42,7 @@ export class Label {
   protected _class = signal('');
   @Input()
   public set class(value: string) {
-    if (value !== this._class()) {
-      this._class.set(value);
-    }
+    this._class.set(value);
   }
   public get class(): string {
     return this._class();
@@ -55,9 +51,7 @@ export class Label {
   protected _for = signal('');
   @Input()
   public set for(value: string) {
-    if (value !== this._for()) {
-      this._for.set(value);
-    }
+    this._for.set(value);
   }
   public get for(): string {
     return this._for();
@@ -66,9 +60,7 @@ export class Label {
   protected _title = signal('');
   @Input()
   public set title(value: string) {
-    if (value !== this._title()) {
-      this._title.set(value);
-    }
+    this._title.set(value);
   }
   public get title(): string {
     return this._title();
@@ -80,9 +72,7 @@ export class Label {
     alias: 'enabled-error' 
   })
   public set enabledError(value: boolean) {
-    if (value !== this._enabledError()) {
-      this._enabledError.set(value);
-    }
+    this._enabledError.set(value);
   }
   public get enabledError(): boolean {
     return this._enabledError();
@@ -94,9 +84,7 @@ export class Label {
     alias: 'enabled-helper' 
   })
   public set enabledHelper(value: boolean) {
-    if (value !== this._enabledHelper()) {
-      this._enabledHelper.set(value);
-    }
+    this._enabledHelper.set(value);
   }
   public get enabledHelper(): boolean {
     return this._enabledHelper();
@@ -105,9 +93,7 @@ export class Label {
   protected _state = signal<'valid' | 'invalid' | null>(null);
   @Input()
   public set state(value: 'valid' | 'invalid' | null) {
-    if (value !== this._state()) {
-      this._state.set(value);
-    }
+    this._state.set(value);
   }
   public get state(): 'valid' | 'invalid' | null {
     return this._state();
@@ -148,9 +134,7 @@ export class Label {
   protected _loading = signal(false);
   @Input({ transform: transformBoolean })
   public set loading(value: boolean) {
-    if (value !== this._loading()) {  
     this._loading.set(value);
-    }
   }
   public get loading(): boolean {
     return this._loading();

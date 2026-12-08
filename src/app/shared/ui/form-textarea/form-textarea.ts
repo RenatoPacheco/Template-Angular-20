@@ -47,9 +47,7 @@ export class FormTextarea extends FormElementBase<string>  {
   protected readonly _placeholder = signal('');
   @Input()
   public set placeholder(value: string) {
-    if (value !== this.placeholder) {
-      this._placeholder.set(value);
-    }
+    this._placeholder.set(value);
   }
   public get placeholder(): string {
     return this._placeholder();
@@ -58,9 +56,7 @@ export class FormTextarea extends FormElementBase<string>  {
   protected _rows = signal(5);
   @Input({ transform: transformNumber })
   public set rows(value: number) {
-    if (value !== this.rows) {
-      this._rows.set(value);
-    }
+    this._rows.set(value);
   }
   public get rows(): number {
     return this._rows();

@@ -61,9 +61,7 @@ export class FormEditor extends FormElementBase<string> implements OnDestroy {
 
   protected _mobile = signal<boolean>(false);
   protected set mobile(value: boolean) {
-    if (value !== this.mobile) {
-      this._mobile.set(value);
-    }
+    this._mobile.set(value);
   }
   protected get mobile(): boolean {
     return this._mobile();
@@ -91,9 +89,7 @@ export class FormEditor extends FormElementBase<string> implements OnDestroy {
   protected readonly _paragraph = signal(true);
   @Input({ transform: transformBoolean })
   public set paragraph(value: boolean) {
-    if (value !== this.paragraph) {
-      this._paragraph.set(value);
-    }
+    this._paragraph.set(value);
   }
   public get paragraph(): boolean {
     return this._paragraph();
@@ -102,9 +98,7 @@ export class FormEditor extends FormElementBase<string> implements OnDestroy {
   protected readonly _height = signal(250);
   @Input({ transform: transformNumber })
   public set height(value: number) {
-    if (value !== this.height) {
-      this._height.set(value);
-    }
+    this._height.set(value);
   }
   public get height(): number {
     return this._height();

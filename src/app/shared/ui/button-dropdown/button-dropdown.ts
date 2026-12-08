@@ -24,9 +24,7 @@ export class ButtonDropdown {
 
   protected _id = signal(`${crypto.randomUUID()}`);
   @Input() public set id(value: string) {
-    if (value !== this.id) {
-      this._id.set(value);
-    }
+    this._id.set(value);
   }
   public get id(): string {
     return this._id();
@@ -34,9 +32,7 @@ export class ButtonDropdown {
 
   protected _class = signal('');
   @Input() public set class(value: string) {
-    if (value !== this.class) {
-      this._class.set(value);
-    }
+    this._class.set(value);
   }
   public get class(): string {
     return this._class();
@@ -44,9 +40,7 @@ export class ButtonDropdown {
 
   protected _theme = signal<ButtonThemeType>('');
   @Input() public set theme(value: ButtonThemeType) {
-    if (value !== this._theme()) {
-      this._theme.set(value);
-    }
+    this._theme.set(value);
   }
   public get theme(): ButtonThemeType {
     return this._theme();
@@ -54,9 +48,7 @@ export class ButtonDropdown {
 
   protected _action = signal<ButtonActionType|null>('action');
   @Input() public set action(value: ButtonActionType|null) {
-    if (value !== this._action()) {
-      this._action.set(value || null);
-    }
+    this._action.set(value || null);
   }
   public get action(): ButtonActionType|null {
     return this._action();
@@ -64,9 +56,7 @@ export class ButtonDropdown {
 
   protected _size = signal<ButtonSizeType>('md');
   @Input() public set size(value: ButtonSizeType) {
-    if (value !== this._size()) {
-      this._size.set(value);
-    }
+    this._size.set(value);
   }
   public get size(): ButtonSizeType {
     return this._size();
@@ -75,9 +65,7 @@ export class ButtonDropdown {
   protected _disabled = signal(false);
   @Input({ transform: transformBoolean })
   public set disabled(value: boolean) {
-    if (value !== this.disabled) {
-      this._disabled.set(value);
-    }
+    this._disabled.set(value);
   }
   public get disabled(): boolean {
     return this._disabled();
@@ -86,9 +74,7 @@ export class ButtonDropdown {
   protected _loading = signal(false);
   @Input({ transform: transformBoolean })
   public set loading(value: boolean) {
-    if (value !== this.loading) {
-      this._loading.set(value);
-    }
+    this._loading.set(value);
   }
   public get loading(): boolean {
     return this._loading();
@@ -96,9 +82,7 @@ export class ButtonDropdown {
 
   protected _text = signal('');
   @Input() public set text(value: string) {
-    if (value !== this.text) {
-      this._text.set(value);
-    }
+    this._text.set(value);
   }
   public get text(): string {
     return this._text();
@@ -106,9 +90,7 @@ export class ButtonDropdown {
 
   protected _title = signal('');
   @Input() public set title(value: string) {
-    if (value !== this.title) {
-      this._title.set(value);
-    }
+    this._title.set(value);
   }
   public get title(): string {
     return this._title();

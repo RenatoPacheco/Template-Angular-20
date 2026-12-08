@@ -55,9 +55,7 @@ export class FormSelectMultiple<T>
   protected readonly _cleanable = signal(false);
   @Input({ transform: transformBoolean })
   public set cleanable(value: boolean) {
-    if (value !== this._cleanable()) {
-      this._cleanable.set(value);
-    }
+    this._cleanable.set(value);
   }
   public get cleanable(): boolean {
     return this._cleanable();
@@ -66,9 +64,7 @@ export class FormSelectMultiple<T>
   protected readonly _searchable = signal(true);
   @Input({ transform: transformBoolean })
   public set searchable(value: boolean) {
-    if (value !== this._searchable()) {
-      this._searchable.set(value);
-    }
+    this._searchable.set(value);
   }
   public get searchable(): boolean {
     return this._searchable();
@@ -77,9 +73,7 @@ export class FormSelectMultiple<T>
   protected readonly _closeOnSelect = signal(false);
   @Input({ transform: transformBoolean, alias: 'close-on-select' })
   public set closeOnSelect(value: boolean) {
-    if (value !== this._closeOnSelect()) {
-      this._closeOnSelect.set(value);
-    }
+    this._closeOnSelect.set(value);
   }
   public get closeOnSelect(): boolean {
     return this._closeOnSelect();
@@ -88,9 +82,7 @@ export class FormSelectMultiple<T>
   protected readonly _hideSelected = signal(false);
   @Input({ transform: transformBoolean, alias: 'hide-selected' })
   public set hideSelected(value: boolean) {
-    if (value !== this._hideSelected()) {
-      this._hideSelected.set(value);
-    }
+    this._hideSelected.set(value);
   }
   public get hideSelected(): boolean {
     return this._hideSelected();
@@ -99,9 +91,7 @@ export class FormSelectMultiple<T>
   protected readonly _maxSelectedItems = signal<number|undefined>(undefined);
   @Input({ transform: transformNumber, alias: 'max-selected-items' })
   public set maxSelectedItems(value: number) {
-    if (value !== this._maxSelectedItems()) {
-      this._maxSelectedItems.set(value || undefined);
-    }
+    this._maxSelectedItems.set(value || undefined);
   }
   public get maxSelectedItems(): number|undefined {
     return this._maxSelectedItems();
@@ -115,9 +105,7 @@ export class FormSelectMultiple<T>
   protected readonly _maxVisibleItems = signal(0);
   @Input({ transform: transformNumber, alias: 'max-visible-items' })
   public set maxVisibleItems(value: number) {
-    if (value !== this._maxVisibleItems()) {
-      this._maxVisibleItems.set(value);
-    }
+    this._maxVisibleItems.set(value);
   }
   public get maxVisibleItems(): number {
     return this._maxVisibleItems();
@@ -134,9 +122,7 @@ export class FormSelectMultiple<T>
 
   protected readonly _placeholder = signal('');
   @Input() public set placeholder(value: string) {
-    if (value !== this._placeholder()) {
-      this._placeholder.set(value);
-    }
+    this._placeholder.set(value);
   }
   public get placeholder(): string {
     return this._placeholder();
@@ -144,9 +130,7 @@ export class FormSelectMultiple<T>
 
   protected readonly _placeholderIfEmpty = signal('');
   @Input() public set placeholderIfEmpty(value: string) {
-    if (value !== this._placeholderIfEmpty()) {
-      this._placeholderIfEmpty.set(value);
-    }
+    this._placeholderIfEmpty.set(value);
   }
   public get placeholderIfEmpty(): string {
     return this._placeholderIfEmpty();

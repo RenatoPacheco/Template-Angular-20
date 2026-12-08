@@ -58,9 +58,7 @@ export class FormText extends FormElementBase<string>  {
 
   protected readonly _transform = signal<InputTransform|null>(null);
   @Input() public set transform(value: InputTransform|null) {
-    if (value !== this.transform) {
-      this._transform.set(value);
-    }
+    this._transform.set(value);
   }
   public get transform(): InputTransform|null {
     return this._transform();
@@ -68,9 +66,7 @@ export class FormText extends FormElementBase<string>  {
   
   protected readonly _type = signal<InputType>('text');
   @Input() public set type(value: InputType) {
-    if (value !== this.type) {
-      this._type.set(value);
-    }
+    this._type.set(value);
   }
   public get type(): InputType {
     return this._type();
@@ -78,9 +74,7 @@ export class FormText extends FormElementBase<string>  {
   
   protected readonly _placeholder = signal('');
   @Input() public set placeholder(value: string) {
-    if (value !== this.placeholder) {
-      this._placeholder.set(value);
-    }
+    this._placeholder.set(value);
   }
   public get placeholder(): string {
     return this._placeholder();
@@ -88,9 +82,7 @@ export class FormText extends FormElementBase<string>  {
 
   protected readonly _autocomplete = signal<InputAutocomplete>('off');
   @Input() public set autocomplete(value: InputAutocomplete) {
-    if (value !== this.autocomplete) {
-      this._autocomplete.set(value);
-    }
+    this._autocomplete.set(value);
   }
   public get autocomplete(): InputAutocomplete {
     return this._autocomplete();
@@ -99,9 +91,7 @@ export class FormText extends FormElementBase<string>  {
   protected readonly _controlSecret = signal(false);
   @Input({ alias: 'control-secret', transform: transformBoolean })
   public set controlSecret(value: boolean) {
-    if (value !== this.controlSecret) {
-      this._controlSecret.set(value);
-    }
+    this._controlSecret.set(value);
   }
   public get controlSecret(): boolean {
     return this._controlSecret();

@@ -86,6 +86,7 @@ Route entrypoints: `src/app/feature/showcases/showcase.route.ts` and `src/app/fe
 - **Component prefix**: `app`.
 - **Styles**: SCSS with global styles at `src/styles.scss`. Global CSS: font-awesome, video.js.
 - **Scaffolding skips tests**: all `ng generate` schematics have `skipTests: true` in angular.json.
+- **Component properties use get/set over a signal, not `input()`**: components in `shared/ui` (and their bases `FormElementBase`/`FormCheckBase`) expose configuration as `@Input() set x(...)` / `get x()` backed by a private `_x = signal(...)`. This is intentional: components may be created dynamically (`createComponent`) and manipulated through the instance (`ref.instance.size = 'lg'`), so properties must behave like plain object members while the signal keeps zoneless change detection reactive. Do not migrate these to `input()`; they would no longer be assignable on the instance. Derived state is exposed as `computed()`; `value` has no setter because it comes from the `FormControl`.
 - **Angular 20**: `@angular/core ^20.3.0`, TypeScript ~5.9.2. New `@Component` style uses `styleUrl` (singular).
 
 ## Code Style

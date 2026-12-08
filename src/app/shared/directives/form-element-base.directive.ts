@@ -1,15 +1,22 @@
-import { AfterContentInit, computed, DestroyRef, Directive, inject, Input, output, signal } from "@angular/core";
-import { AbstractControl, ControlValueAccessor, NgControl, ValidationErrors } from "@angular/forms";
-import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
-import { Guid } from "guid-typescript";
+import { AfterContentInit, computed, DestroyRef, Directive, inject, Input, output, signal } from '@angular/core';
+import { AbstractControl, ControlValueAccessor, NgControl, ValidationErrors } from '@angular/forms';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { Guid } from 'guid-typescript';
 
-import { transformBoolean } from "@app/shared/utils";
-import { ValidatorService } from "@app/shared/services";
-import { ToastService } from "@app/core";
+import { shouldShowError, transformBoolean } from '@app/shared/utils';
+import { ValidatorService } from '@app/shared/services';
+import { ToastService } from '@app/core';
 
 @Directive()
 export abstract class FormElementBase<T> 
   implements ControlValueAccessor, AfterContentInit {
+
+  protected readonly destroyRef = inject(DestroyRef);
+  protected readonly ngControl = inject(NgControl, { self: true });
+
+  protected readonly validator = inject(ValidatorService);
+  protected readonly toast = inject(ToastService);
+  protected errorId: string|null = null;
   
   constructor() {
     this.ngControl.valueAccessor = this;
@@ -26,13 +33,6 @@ export abstract class FormElementBase<T>
       }
     });
   }
-  
-  protected readonly destroyRef = inject(DestroyRef);
-  protected readonly ngControl = inject(NgControl, { self: true });
-
-  protected readonly validator = inject(ValidatorService);
-  protected readonly toast = inject(ToastService);
-  protected errorId: string|null = null;
 
   public readonly helper = output<void>();
   public readonly error = output<{
@@ -45,7 +45,7 @@ export abstract class FormElementBase<T>
   //region ControlValueAccessor
 
   public onChange: (value: T|null) => void = () => {};
-  public onTouched: () => void = () => {}
+  public onTouched: () => void = () => {};
 
   public writeValue(value: T|null): void {
     this._value.set(this.normalizeValue(value));
@@ -129,7 +129,7 @@ export abstract class FormElementBase<T>
     return this._label();
   }
 
-  protected _loading = signal(false);
+  protected readonly _loading = signal(false);
   @Input({ transform: transformBoolean })
   public set loading(value: boolean) {
     this._loading.set(value);
@@ -177,7 +177,7 @@ export abstract class FormElementBase<T>
   });
 
   public isDisabled = computed(() => {
-    return this._status() === 'DISABLED';
+    return this._disabled();
   });
 
   public isActive = computed(() => {
@@ -195,11 +195,12 @@ export abstract class FormElementBase<T>
   });
 
   protected showError = computed(() => {
-    const _invalid = this._status() === 'INVALID';
-    const _touched = this._touched();
-    const _dirty = !this._pristine();
-    const _enabled = this._enabledError();
-    return _enabled && _invalid && _touched && _dirty;
+    return shouldShowError(
+      this._status() === 'INVALID',
+      this._touched(),
+      !this._pristine(),
+      this._enabledError()
+    );
   });
 
   public clear(value: T|null = null): void {
@@ -210,7 +211,7 @@ export abstract class FormElementBase<T>
     control?.markAsUntouched();
 
     this.focusTarget()?.focus();
-  };
+  }
 
   protected focusTarget(): HTMLElement | null {
     return null;
@@ -227,6 +228,10 @@ export abstract class FormElementBase<T>
 
     if (!value) {
       return true;
+    }
+
+    if (value instanceof Date) {
+      return false;
     }
 
     if (Array.isArray(value)) {
@@ -261,7 +266,7 @@ export abstract class FormElementBase<T>
 
     const errors = this.control?.errors;
     if (errors) {
-      var messages = this.validator.getMessages(errors);
+      const messages = this.validator.getMessages(errors);
       this.toast.remove(this.errorId);
       this.errorId = this.toast.error({
         message: messages
@@ -288,19 +293,12 @@ export abstract class FormElementBase<T>
   }
 
   protected statusUpdate():void {
-    if (this.control) {
-      if (this.status !== this.control.status) {
-        this._status.set(this.control.status);
-      }
-      if (this.pristine !== this.control.pristine) {
-        this._pristine.set(this.control.pristine);
-      }
-      if (this.touched !== this.control.touched) {
-        this._touched.set(this.control.touched);
-      }
-      if (this.disabled !== this.control.disabled) {
-        this._disabled.set(this.control.disabled);
-      }
+    const control = this.control;
+    if (control) {
+      this._status.set(control.status);
+      this._pristine.set(control.pristine);
+      this._touched.set(control.touched);
+      this._disabled.set(control.disabled);
     }
   }
 }

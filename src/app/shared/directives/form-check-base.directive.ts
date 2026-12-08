@@ -1,8 +1,8 @@
-import { computed, Directive, Input, signal } from "@angular/core";
+import { computed, Directive, Input, signal } from '@angular/core';
 
-import { transformBoolean } from "@app/shared/utils";
+import { transformBoolean } from '@app/shared/utils';
 
-import { FormElementBase } from "./form-element-base.directive";
+import { FormElementBase } from './form-element-base.directive';
 
 @Directive()
 export abstract class FormCheckBase<T = string> extends FormElementBase<T> {
@@ -47,6 +47,6 @@ export abstract class FormCheckBase<T = string> extends FormElementBase<T> {
     const input = event.target as HTMLInputElement;
     this.commitValue(input.checked ? this._optionValue() : null);
     input.checked = this.checked();
-    this.onTouched();
+    this.emitBlur();
   }
 }

@@ -17,10 +17,6 @@ import { FormCheckBase } from '@app/shared/directives';
 })
 export class FormRadio extends FormCheckBase  {
 
-  constructor()  {
-    super();
-  }
-
   protected readonly _group = signal('');
   @Input({ required: true }) 
   public set group(value: string) {

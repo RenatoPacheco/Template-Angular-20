@@ -17,8 +17,4 @@ import { FormCheckBase } from '@app/shared/directives';
 })
 export class FormCheckBox extends FormCheckBase  {
 
-  constructor()  {
-    super();
-  }
-
 }

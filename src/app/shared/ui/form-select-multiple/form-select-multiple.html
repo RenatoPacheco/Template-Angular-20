@@ -41,7 +41,7 @@
             } @else {
                 @for (item of items; track item.value) {
                 <div class="ng-value" [class.ng-value-disabled]="item.disabled">
-                    @if (isActive() && !loading) {
+                    @if (isEditable()) {
                     <span class="ng-value-icon left"
                         aria-hidden="true"
                         (click)="clear(item)">×</span>

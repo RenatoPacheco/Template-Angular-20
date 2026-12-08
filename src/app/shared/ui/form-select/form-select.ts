@@ -27,10 +27,6 @@ export interface SelectItem<T> {
 })
 export class FormSelect<T> extends FormElementBase<T> {
 
-  constructor() {
-    super();
-  }
-
   /**
    * O `#element` de `FormElementBase` espera um elemento nativo de formulário,
    * por isso o ng-select é referenciado separadamente apenas para o `focus()`.

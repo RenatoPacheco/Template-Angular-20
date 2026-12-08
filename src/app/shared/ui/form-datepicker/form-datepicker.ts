@@ -48,10 +48,6 @@ const EMPTY_RANGE: DateRange = { start: null, end: null };
 })
 export class FormDatepicker extends FormElementBase<string | DateRange> implements AfterViewChecked {
 
-  constructor() {
-    super();
-  }
-
   protected readonly _mode = signal<DatepickerMode>('single');
   @Input() public set mode(value: DatepickerMode) {
     const next: DatepickerMode = value === 'range' ? 'range' : 'single';

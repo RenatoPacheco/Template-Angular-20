@@ -24,10 +24,6 @@ import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
 // https://ckeditor.com/docs/ckeditor4/4.22.1/api/CKEDITOR_config.html
 export class FormEditor extends FormElementBase<string> implements OnDestroy {
 
-  constructor() {
-    super();
-  }
-
   public ngOnInit(): void {
     this.mobile = this.servResize.mobile;
     this.servResize.eventMobile
@@ -220,7 +216,7 @@ export class FormEditor extends FormElementBase<string> implements OnDestroy {
   protected emitEditorChange(event: CKEditor4.EventInfo): void {
     const data = event.data?.toString();
     if (data === 'custon-clear') {
-      if (this.isActive() && !this.loading) {
+      if (this.isEditable()) {
         this.clear();
       }
       return;

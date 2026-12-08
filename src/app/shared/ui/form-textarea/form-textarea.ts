@@ -18,10 +18,6 @@ import { FormElementBase } from '@app/shared/directives';
 })
 export class FormTextarea extends FormElementBase<string>  {
   
-  constructor() {
-    super();
-  }
-
   @ViewChild('element', {static: true})
   protected element!: ElementRef<HTMLTextAreaElement>;
 
@@ -67,7 +63,7 @@ export class FormTextarea extends FormElementBase<string>  {
     return `form-group mb-3 ${_class}`;
   });
 
-  protected showActions = computed(() => this.isActive() && !this.loading);
+  protected showActions = computed(() => this.isEditable());
 
   protected elementClass = computed(() => {
     const _size = this._size();

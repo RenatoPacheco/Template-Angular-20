@@ -92,6 +92,27 @@ describe('FormElementBase', () => {
     expect(element.show()).toBeFalse();
   });
 
+  it('isEditable depende de readonly, disabled e loading', () => {
+    const { fixture, host, element } = setup();
+    expect(element.isEditable()).toBeTrue();
+
+    element.loading = true;
+    expect(element.isEditable()).toBeFalse();
+    element.loading = false;
+
+    element.readonly = true;
+    expect(element.isEditable()).toBeFalse();
+    element.readonly = false;
+
+    host.control.disable();
+    fixture.detectChanges();
+    expect(element.isEditable()).toBeFalse();
+
+    host.control.enable();
+    fixture.detectChanges();
+    expect(element.isEditable()).toBeTrue();
+  });
+
   it('isEmpty não trata Date como vazio', () => {
     const { element } = setup();
 

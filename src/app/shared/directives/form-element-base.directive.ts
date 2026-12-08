@@ -186,6 +186,10 @@ export abstract class FormElementBase<T>
     return !realOnly && !disabled;
   });
 
+  public isEditable = computed(() => {
+    return this.isActive() && !this._loading();
+  });
+
   public hasValue = computed(() => {
     return !this.isEmpty(this._value());
   });

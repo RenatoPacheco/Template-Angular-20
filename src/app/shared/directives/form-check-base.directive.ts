@@ -7,10 +7,6 @@ import { FormElementBase } from './form-element-base.directive';
 @Directive()
 export abstract class FormCheckBase<T = string> extends FormElementBase<T> {
 
-  constructor()  {
-    super();
-  }
-
   protected readonly _optionValue = signal<T|null>(null);
   @Input({ alias: 'value' })
   public set optionValue(value: T|null) {

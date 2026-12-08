@@ -18,17 +18,50 @@ Use [Conventional Commits](https://www.conventionalcommits.org/). Every commit m
 
 ```
 <type>(<scope>): <subject>
+
+<body>
 ```
 
-- `feat` — new feature (e.g. `feat(user): add profile page`)
-- `fix` — bugfix (e.g. `fix(toast): close on escape`)
-- `doc` — documentation only (e.g. `doc: update OPENCODE.md`)
+- `feat` — new feature (e.g. `feat(user): adiciona página de perfil`)
+- `fix` — bugfix (e.g. `fix(toast): fecha ao pressionar escape`)
+- `doc` — documentation only (e.g. `doc: atualiza OPENCODE.md`). Use `doc`, not `docs`.
 - `refactor` — code change without changing behavior
 - `style` — formatting, no logic change
 - `test` — adding/updating tests
-- `chore` — maintenance, deps, build tooling
+- `chore` — maintenance, deps, build tooling, OpenSpec archive/sync
 
-Keep the subject brief (imperative mood), max 72 chars. Only commit when explicitly asked to.
+Use the type that matches the change; do not default to `feat` for refactors, config or tooling.
+
+### Language
+
+The subject and body are written in **Portuguese**. Keep in English only the type, the scope, and technical terms that have no natural translation (e.g. `input()`, `OnPush`, `FormControl`, class and file names, CSS classes, library names).
+
+### Subject
+
+- Third person present indicative, lowercase, no trailing period: `adiciona`, `corrige`, `migra`, `remove`, `oculta` (not `adicionar`, `Adicionando` or `adicionado`).
+- Brief, max 72 chars.
+
+### Scope
+
+- Lowercase kebab-case naming the component or area touched: `button`, `form-editor`, `form-label`, `form-element-base`, `video`, `openspec`.
+- Use a broader scope (`ui`, `form`) only when the change spans several components. Omit the scope for repo-wide changes.
+- Do not use PascalCase, camelCase or typos in the scope (e.g. not `Pipes`, `requiredValidator`).
+
+### Body
+
+- Separate from the subject with a blank line. Optional for trivial commits, recommended otherwise.
+- Explain what changed and why, not how. Either one short paragraph or a `- ` bullet list (one behavior per bullet).
+- When the commit completes an OpenSpec change, say so: name the change and the spec, e.g. `Change add-button-solid arquivada e spec ui-button atualizada.`
+
+Example:
+
+```
+feat(button): adiciona input solid para estilo sólido
+
+solid troca btn-outline-* por btn-* em tema e ação; link e transparent não mudam. Change add-button-solid arquivada e spec ui-button atualizada.
+```
+
+Only commit when explicitly asked to.
 
 ## Gitflow Workflow
 

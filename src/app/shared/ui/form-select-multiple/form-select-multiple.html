@@ -23,7 +23,7 @@
         [closeOnSelect]="closeOnSelect"
         [hideSelected]="hideSelected"
         [maxSelectedItems]="maxSelectedItems"
-        [disabled]="disabled || readonly || loading"
+        [disabled]="!isEditable()"
         [ngModel]="selectedValues()"
         [ngModelOptions]="{ standalone: true }"
         (ngModelChange)="selectionChange($event)"

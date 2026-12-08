@@ -119,11 +119,6 @@ export class FormText extends FormElementBase<string>  {
     return _type === 'search' ? 'text' : _type;
   });
 
-  protected hostClass = computed(() => {
-    const _class = this._class();
-    return `form-group mb-3 ${_class}`;
-  });
-
   protected showActions = computed(() => this.isEditable());
 
   protected elementClass = computed(() => {

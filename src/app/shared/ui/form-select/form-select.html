@@ -21,7 +21,7 @@
         [placeholder]="placeholderText()"
         [searchable]="searchable"
         [closeOnSelect]="closeOnSelect"
-        [disabled]="disabled || readonly || loading"
+        [disabled]="!isEditable()"
         [ngModel]="selectedValue()"
         [ngModelOptions]="{ standalone: true }"
         (ngModelChange)="selectionChange($event)"

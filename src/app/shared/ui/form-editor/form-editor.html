@@ -12,14 +12,14 @@
 
 @if (isActive() && !isMobile()) {
 <ckeditor
-    [readOnly]="readonly || loading" [disabled]="disabled"
+    [readOnly]="isViewOnly()" [disabled]="disabled"
     [config]="completeConfig()" [ngModel]="value" (ngModelChange)="commitValue($event)" (blur)="emitBlur()"
     (ready)="emitReady($event)" (change)="emitEditorChange($event)" [id]="id">
 </ckeditor>
 }
 @if (isActive() && isMobile()) {
 <ckeditor
-    [readOnly]="readonly || loading" [disabled]="disabled" 
+    [readOnly]="isViewOnly()" [disabled]="disabled" 
     [config]="basicConfig()" [ngModel]="value" (ngModelChange)="commitValue($event)" (blur)="emitBlur()"
     (ready)="emitReady($event)" (change)="emitEditorChange($event)" [id]="id">
 </ckeditor>

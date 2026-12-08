@@ -172,11 +172,6 @@ export class FormSelectMultiple<T>
     return _cleanable && _isActive && _hasValue;
   });
 
-  protected readonly hostClass = computed(() => {
-    const _class = this._class();
-    return `form-group mb-3 ${_class}`;
-  });
-
   protected readonly elementClass = computed(() => {
     const _size = this._size();
     return _size ? `ng-select-${_size}` : '';

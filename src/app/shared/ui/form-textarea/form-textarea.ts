@@ -58,11 +58,6 @@ export class FormTextarea extends FormElementBase<string>  {
     return this._rows();
   }
   
-  protected hostClass = computed(() => {
-    const _class = this._class();
-    return `form-group mb-3 ${_class}`;
-  });
-
   protected showActions = computed(() => this.isEditable());
 
   protected elementClass = computed(() => {

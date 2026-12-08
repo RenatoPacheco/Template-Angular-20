@@ -11,6 +11,7 @@ import { FormElementBase } from './form-element-base.directive';
 })
 class TestElement extends FormElementBase<string | Date> {
   public readonly show = this.showError;
+  public readonly host = this.hostClass;
 
   public commit(value: string | Date | null): void {
     this.commitValue(value);
@@ -111,6 +112,31 @@ describe('FormElementBase', () => {
     host.control.enable();
     fixture.detectChanges();
     expect(element.isEditable()).toBeTrue();
+  });
+
+  it('isViewOnly é verdadeiro com readonly ou loading, e ignora disabled', () => {
+    const { fixture, host, element } = setup();
+    expect(element.isViewOnly()).toBeFalse();
+
+    element.readonly = true;
+    expect(element.isViewOnly()).toBeTrue();
+    element.readonly = false;
+
+    element.loading = true;
+    expect(element.isViewOnly()).toBeTrue();
+    element.loading = false;
+
+    host.control.disable();
+    fixture.detectChanges();
+    expect(element.isViewOnly()).toBeFalse();
+  });
+
+  it('hostClass inclui a classe do consumidor sem espaço sobrando', () => {
+    const { element } = setup();
+    expect(element.host()).toBe('form-group mb-3');
+
+    element.class = 'col-6';
+    expect(element.host()).toBe('form-group mb-3 col-6');
   });
 
   it('isEmpty não trata Date como vazio', () => {

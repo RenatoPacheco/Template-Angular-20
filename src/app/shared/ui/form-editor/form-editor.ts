@@ -104,17 +104,6 @@ export class FormEditor extends FormElementBase<string> implements OnDestroy {
   return this._mobile();
   });
 
-  protected hostClass = computed(() => {
-    const _class = this._class();
-    const itens = ['form-group mb-3'];
-
-    if (_class) {
-      itens.push(_class);
-    }
-
-    return itens.join(' ');
-  });
-
   protected basicConfig = computed(() => {
     const _height = this._height();
     const _paragraph = this._paragraph();

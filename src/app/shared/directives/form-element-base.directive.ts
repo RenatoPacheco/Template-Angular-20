@@ -190,6 +190,14 @@ export abstract class FormElementBase<T>
     return this.isActive() && !this._loading();
   });
 
+  public isViewOnly = computed(() => {
+    return this._readonly() || this._loading();
+  });
+
+  protected hostClass = computed(() => {
+    return ['form-group mb-3', this._class()].filter(Boolean).join(' ');
+  });
+
   public hasValue = computed(() => {
     return !this.isEmpty(this._value());
   });

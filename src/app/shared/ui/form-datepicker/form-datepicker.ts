@@ -142,11 +142,6 @@ export class FormDatepicker extends FormElementBase<string | DateRange> implemen
     return value as NgbDateStruct;
   }
 
-  protected readonly hostClass = computed(() => {
-    const _class = this._class();
-    return `form-group mb-3 ${_class}`;
-  });
-
   protected readonly elementClass = computed(() => {
     const _size = this._size();
     return `form-control form-control-${_size}`;

@@ -1,7 +1,7 @@
 <input  
   [checked]="checked()"
   (change)="emitToggle($event)"
-  [disabled]="disabled || readonly"
+  [disabled]="!isActive()"
   class="form-check-input" 
   type="checkbox"
   [id]="id" />
